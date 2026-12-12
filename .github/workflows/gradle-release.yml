@@ -143,6 +143,7 @@ jobs:
         uses: softprops/action-gh-release@v3.0.4
         with:
           tag_name: ${{ needs.create_git_tag.outputs.tagName }}
+          generate_release_notes: true
           files: ${{ steps.rename_apk.outputs.apk_file }}
           fail_on_unmatched_files: true
           generate_release_notes: true
