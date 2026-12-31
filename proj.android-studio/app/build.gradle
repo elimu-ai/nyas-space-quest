@@ -5,12 +5,12 @@ apply plugin: 'com.android.application'
 
 android {
     namespace "ai.elimu.nya"
-    compileSdk 34
+    compileSdk 36
     ndkVersion "25.2.9519653"
 
     defaultConfig {
         applicationId "ai.elimu.nya"
-        minSdk 21
+        minSdk 29
         targetSdk 34
         versionCode 2000002
         versionName "2.0.2-SNAPSHOT"
@@ -20,7 +20,7 @@ android {
         }
         externalNativeBuild {
             ndkBuild {
-                arguments "APP_PLATFORM=android-21"
+                arguments "APP_PLATFORM=android-29"
                 abiFilters 'armeabi-v7a', 'arm64-v8a'
             }
         }
