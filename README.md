@@ -96,7 +96,9 @@ adb -s <device> logcat -d | grep -E "FATAL EXCEPTION"  # expect no output
 
 Verified: app launches to the tutorial level (astronaut, platforms, stars,
 movement/jump hints), background audio plays, no `FATAL` crash. Game code
-makes no Content Provider queries, so it runs standalone.
+makes no Content Provider queries, so it runs standalone. Learning events are
+only stored if [elimu.ai Analytics](https://github.com/elimu-ai/analytics) is
+installed.
 
 > Emulator GPU note (macOS): with host-GPU (`gfxstream`) graphics the game
 > process runs but every GL draw fails with `0x0502` and the screen stays
