@@ -18,6 +18,7 @@ public:
 	static NumberDisplay * create(int number, Sprite * bg);
 	void update(bool hit);
 	void playAudio();
+	void reportLearningEvent();
 
 	bool consumed;
 

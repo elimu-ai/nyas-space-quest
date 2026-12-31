@@ -3,6 +3,10 @@
 #include "LanguageManager.h"
 #include "Planet.h"
 
+#if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
+#include "platform/android/jni/JniHelper.h"
+#endif
+
 
 USING_NS_CC;
 using namespace CocosDenshion;
@@ -91,6 +95,13 @@ void NumberDisplay::setupLabel()
 	this->addChild(numberLabel);
 }
 
+void NumberDisplay::reportLearningEvent()
+{
+#if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
+	JniHelper::callStaticVoidMethod("org/cocos2dx/cpp/AppActivity", "reportNumeracyLearningEvent", number);
+#endif
+}
+
 void NumberDisplay::update(bool hit)
 {
 	if (hit && !isMessagevisible && !consumed)
@@ -98,6 +109,7 @@ void NumberDisplay::update(bool hit)
 		auto audio = SimpleAudioEngine::getInstance();
 		isMessagevisible = true;
 		audio->playEffect("sfx/bot.wav");
+		reportLearningEvent();
 
 		Vector<FiniteTimeAction *>  allActions;
 		auto action = MoveTo::create(1.5, Vec2(0, 0));

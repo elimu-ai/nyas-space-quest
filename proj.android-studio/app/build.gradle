@@ -26,6 +26,10 @@ android {
         }
     }
 
+    buildFeatures {
+        buildConfig true
+    }
+
     sourceSets.main {
         java.srcDir "src"
         res.srcDir "res"
@@ -53,7 +57,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField("String", "ANALYTICS_APPLICATION_ID", '"ai.elimu.analytics.debug"')
+        }
         release {
+            buildConfigField("String", "ANALYTICS_APPLICATION_ID", '"ai.elimu.analytics"')
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
             if (project.hasProperty("RELEASE_STORE_FILE")) {
@@ -66,6 +74,7 @@ android {
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation project(':libcocos2dx')
+    implementation 'ai.elimu:content-provider:1.5.4' // https://jitpack.io/#ai.elimu/content-provider
 }
 
 task cleanAssets(type: Delete) {

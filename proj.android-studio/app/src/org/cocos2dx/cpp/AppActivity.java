@@ -23,7 +23,40 @@ THE SOFTWARE.
 ****************************************************************************/
 package org.cocos2dx.cpp;
 
+import android.app.Activity;
+import android.content.Context;
+
 import org.cocos2dx.lib.Cocos2dxActivity;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import ai.elimu.analytics.utils.LearningEventUtil;
+import ai.elimu.model.v2.enums.content.NumeracySkill;
+import ai.elimu.nya.BuildConfig;
 
 public class AppActivity extends Cocos2dxActivity {
+
+    /**
+     * Called from native code (NumberDisplay.cpp) when a number is presented to the learner.
+     */
+    public static void reportNumeracyLearningEvent(final int number) {
+        final Context context = getContext();
+        // Native code runs on the GL thread, while the library may show a Toast
+        ((Activity) context).runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                JSONObject additionalData = new JSONObject();
+                try {
+                    additionalData.put("number", number);
+                } catch (JSONException e) {
+                    throw new IllegalStateException(e);
+                }
+                LearningEventUtil.INSTANCE.reportNumeracyLearningEvent(
+                        NumeracySkill.ONE_TO_ONE_CORRESPONDENCE,
+                        additionalData,
+                        context.getApplicationContext(),
+                        BuildConfig.ANALYTICS_APPLICATION_ID);
+            }
+        });
+    }
 }
