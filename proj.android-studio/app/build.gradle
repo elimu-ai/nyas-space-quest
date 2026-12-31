@@ -13,7 +13,7 @@ android {
         minSdk 29
         targetSdk 34
         versionCode 2000002
-        versionName "2.0.2-SNAPSHOT"
+        versionName "2.0.2"
 
         ndk {
             abiFilters 'armeabi-v7a', 'arm64-v8a'
