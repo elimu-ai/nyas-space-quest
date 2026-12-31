@@ -4,7 +4,7 @@ APP_CPPFLAGS := -frtti -DCC_ENABLE_CHIPMUNK_INTEGRATION=1 -std=c++11 -fsigned-ch
 APP_LDFLAGS := -latomic
 
 APP_ABI := armeabi-v7a arm64-v8a
-APP_PLATFORM := android-21
+APP_PLATFORM := android-29
 
 
 ifeq ($(NDK_DEBUG),1)

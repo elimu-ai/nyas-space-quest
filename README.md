@@ -37,13 +37,13 @@ See Wiki: [`ONE_TO_ONE_CORRESPONDENCE.md`](https://github.com/elimu-ai/wiki/blob
 
 > Verified setup: Cocos2d-x 3.14.1 (C++) game, built via `proj.android-studio`
 > (Gradle modules `:Nya2` = app, `:libcocos2dx` = engine) with JDK 17,
-> Gradle 8.10 (wrapper), Android Gradle Plugin 8.1.4, `compileSdk 34`,
-> NDK `25.2.9519653`, `minSdk 21`. First build takes ~10 min (compiles the
+> Gradle 8.11.1 (wrapper), Android Gradle Plugin 8.9.1, `compileSdk 36`,
+> NDK `25.2.9519653`, `minSdk 29`. First build takes ~10 min (compiles the
 > Cocos native libs for 2 ABIs); incremental builds are fast.
 
 ### Prerequisites
 
-- Android SDK with platform `android-34` and matching build-tools, plus NDK
+- Android SDK with platform `android-36` and matching build-tools, plus NDK
   `25.2.9519653` (pinned via `ndkVersion` in both `build.gradle` files).
 - JDK 17 and `proj.android-studio/local.properties` pointing at your SDK, e.g.
   `sdk.dir=/Users/<you>/Library/Android/sdk`.
@@ -119,7 +119,7 @@ makes no Content Provider queries, so it runs standalone.
   `buildFeatures { aidl true }` (restores `IGameTuningService` generation).
 - `proj.android-studio/app/jni/Application.mk`: `gnustl_static` → `c++_static`
   (gnustl was removed from modern NDKs), `APP_ABI := armeabi-v7a arm64-v8a`,
-  `APP_PLATFORM := android-21` (`minSdk 21` preserved).
+  `APP_PLATFORM := android-29` (`minSdk 29`).
 - `proj.android-studio/app/jni/Android.mk`: `LOCAL_SRC_FILES` lists the real
   `Classes/*.cpp` (the template's `HelloWorldScene.cpp` no longer exists);
   module renamed to `MyGame` (the target Gradle's ndk-build integration
