@@ -34,6 +34,8 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
 
 import ai.elimu.analytics.utils.AssessmentEventUtil;
@@ -44,6 +46,9 @@ import ai.elimu.nya.BuildConfig;
 public class AppActivity extends Cocos2dxActivity {
 
     private static final String TAG = "AppActivity";
+
+    // Languages to say numbers in. Other device languages get English.
+    private static final List<String> SPEECH_LANGUAGES = Arrays.asList("hi", "tl", "fil", "th", "vi");
 
     private static TextToSpeech textToSpeech;
     private static boolean isTextToSpeechReady;
@@ -58,9 +63,9 @@ public class AppActivity extends Cocos2dxActivity {
                     Log.w(TAG, "TextToSpeech initialization failed: " + status);
                     return;
                 }
-                // Same languages as the game has supported: Swahili, otherwise English
-                Locale locale = "sw".equals(Locale.getDefault().getLanguage())
-                        ? new Locale("sw") : Locale.ENGLISH;
+                String language = Locale.getDefault().getLanguage();
+                Locale locale = SPEECH_LANGUAGES.contains(language)
+                        ? new Locale(language) : Locale.ENGLISH;
                 int result = textToSpeech.setLanguage(locale);
                 if (result == TextToSpeech.LANG_MISSING_DATA
                         || result == TextToSpeech.LANG_NOT_SUPPORTED) {

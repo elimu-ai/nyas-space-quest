@@ -1,5 +1,19 @@
 #include "LanguageManager.h"
 
+#if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
+#include "platform/android/jni/JniHelper.h"
+#endif
+
+// The full code, since getCurrentLanguageCode() cuts "fil" down to "fi" (Finnish)
+static string getDeviceLanguageCode()
+{
+#if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
+	return JniHelper::callStaticStringMethod("org/cocos2dx/lib/Cocos2dxHelper", "getCurrentLanguage");
+#else
+	return CCApplication::getInstance()->getCurrentLanguageCode();
+#endif
+}
+
 LanguageManager* LanguageManager::_instance = 0;
 
 LanguageManager::LanguageManager()
@@ -53,14 +67,22 @@ LanguageManager::LanguageManager()
 	case  LanguageType::POLISH:
 		fileName = "po.json";
 		break;
-	case LanguageType::SWAHILI:
-		fileName = "sw.json";
-		break;
 	default:
 		CCLOG("Unknown language. Use english");
 		fileName = "en.json";
 		break;
 	};
+
+	// Cocos2d-x has no LanguageType for these, so match on the language code
+	const string languageCode = getDeviceLanguageCode();
+	if (languageCode == "hi")
+		fileName = "hi.json";
+	else if (languageCode == "tl" || languageCode == "fil")
+		fileName = "tl.json";
+	else if (languageCode == "th")
+		fileName = "th.json";
+	else if (languageCode == "vi")
+		fileName = "vi.json";
 
 	// below we open, read and parse language data file with rapidjson library
 	string clearContent = FileUtils::getInstance()->getStringFromFile("i18n/" + fileName);
@@ -88,4 +110,9 @@ string LanguageManager::getStringForKey(string key)
 string  LanguageManager::getString(string key)
 {
 	return getInstance()->getStringForKey(key);
+}
+
+bool LanguageManager::hasString(string key)
+{
+	return getInstance()->document.HasMember(key.c_str());
 }

@@ -73,7 +73,10 @@ void Menug::setupLogo()
 	stars->setAnchorPoint(Vec2::ZERO);
 	this->addChild(stars);
 
-	auto logo = Sprite::createWithSpriteFrameName("nyaLogo.png");
+	// Languages which spell the name differently have their own logo image
+	auto logo = LanguageManager::hasString("logo")
+		? Sprite::create(LanguageManager::getString("logo"))
+		: Sprite::createWithSpriteFrameName("nyaLogo.png");
 	logo->setScale(0.75);
 	logo->setAnchorPoint(Vec2(0.5, 1));
 	logo->setPosition(Vec2(origin.x + visibleSize.width / 2, visibleSize.height + 100));
@@ -162,7 +165,7 @@ void Menug::setupButtons()
 
 void Menug::setupVersionLabel()
 {
-	Label* label1 = Label::createWithTTF(LanguageManager::getString("language").c_str(), LanguageManager::getString("font").c_str(), 10);
+	Label* label1 = Label::createWithSystemFont(LanguageManager::getString("language"), "sans-serif", 10);
 	label1->setPosition(Vec2(visibleSize.width - label1->getContentSize().width / 2 - 20, 20));
 	label1->setColor(Color3B::WHITE);
 	this->addChild(label1);
