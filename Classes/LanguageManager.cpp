@@ -81,6 +81,8 @@ LanguageManager::LanguageManager()
 		fileName = "tl.json";
 	else if (languageCode == "th")
 		fileName = "th.json";
+	else if (languageCode == "vi")
+		fileName = "vi.json";
 
 	// below we open, read and parse language data file with rapidjson library
 	string clearContent = FileUtils::getInstance()->getStringFromFile("i18n/" + fileName);

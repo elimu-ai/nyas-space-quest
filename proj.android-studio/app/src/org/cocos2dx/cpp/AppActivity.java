@@ -48,7 +48,7 @@ public class AppActivity extends Cocos2dxActivity {
     private static final String TAG = "AppActivity";
 
     // Languages to say numbers in. Other device languages get English.
-    private static final List<String> SPEECH_LANGUAGES = Arrays.asList("hi", "tl", "fil", "th");
+    private static final List<String> SPEECH_LANGUAGES = Arrays.asList("hi", "tl", "fil", "th", "vi");
 
     private static TextToSpeech textToSpeech;
     private static boolean isTextToSpeechReady;
