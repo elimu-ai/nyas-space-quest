@@ -21,5 +21,6 @@ public:
 	static LanguageManager* getInstance();
 	string getStringForKey(string key);
 	static string getString(string key);
+	static bool hasString(string key);
 };
 #endif

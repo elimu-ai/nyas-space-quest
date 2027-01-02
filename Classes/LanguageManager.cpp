@@ -111,3 +111,8 @@ string  LanguageManager::getString(string key)
 {
 	return getInstance()->getStringForKey(key);
 }
+
+bool LanguageManager::hasString(string key)
+{
+	return getInstance()->document.HasMember(key.c_str());
+}

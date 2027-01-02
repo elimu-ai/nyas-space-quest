@@ -73,7 +73,10 @@ void Menug::setupLogo()
 	stars->setAnchorPoint(Vec2::ZERO);
 	this->addChild(stars);
 
-	auto logo = Sprite::createWithSpriteFrameName("nyaLogo.png");
+	// Languages which spell the name differently have their own logo image
+	auto logo = LanguageManager::hasString("logo")
+		? Sprite::create(LanguageManager::getString("logo"))
+		: Sprite::createWithSpriteFrameName("nyaLogo.png");
 	logo->setScale(0.75);
 	logo->setAnchorPoint(Vec2(0.5, 1));
 	logo->setPosition(Vec2(origin.x + visibleSize.width / 2, visibleSize.height + 100));
