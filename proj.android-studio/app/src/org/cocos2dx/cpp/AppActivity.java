@@ -49,7 +49,7 @@ public class AppActivity extends Cocos2dxActivity {
             public void run() {
                 JSONObject additionalData = new JSONObject();
                 try {
-                    additionalData.put("number", number);
+                    additionalData.put("number_values", new JSONArray().put(number));
                 } catch (JSONException e) {
                     throw new IllegalStateException(e);
                 }
