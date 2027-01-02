@@ -25,11 +25,16 @@ package org.cocos2dx.cpp;
 
 import android.app.Activity;
 import android.content.Context;
+import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
+import android.util.Log;
 
 import org.cocos2dx.lib.Cocos2dxActivity;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+
+import java.util.Locale;
 
 import ai.elimu.analytics.utils.AssessmentEventUtil;
 import ai.elimu.analytics.utils.LearningEventUtil;
@@ -37,6 +42,58 @@ import ai.elimu.model.v2.enums.content.NumeracySkill;
 import ai.elimu.nya.BuildConfig;
 
 public class AppActivity extends Cocos2dxActivity {
+
+    private static final String TAG = "AppActivity";
+
+    private static TextToSpeech textToSpeech;
+    private static boolean isTextToSpeechReady;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        textToSpeech = new TextToSpeech(getApplicationContext(), new TextToSpeech.OnInitListener() {
+            @Override
+            public void onInit(int status) {
+                if (status != TextToSpeech.SUCCESS) {
+                    Log.w(TAG, "TextToSpeech initialization failed: " + status);
+                    return;
+                }
+                // Same languages as the game has supported: Swahili, otherwise English
+                Locale locale = "sw".equals(Locale.getDefault().getLanguage())
+                        ? new Locale("sw") : Locale.ENGLISH;
+                int result = textToSpeech.setLanguage(locale);
+                if (result == TextToSpeech.LANG_MISSING_DATA
+                        || result == TextToSpeech.LANG_NOT_SUPPORTED) {
+                    Log.w(TAG, "TextToSpeech language not available: " + locale);
+                    return;
+                }
+                isTextToSpeechReady = true;
+            }
+        });
+    }
+
+    @Override
+    protected void onDestroy() {
+        isTextToSpeechReady = false;
+        textToSpeech.shutdown();
+        super.onDestroy();
+    }
+
+    /**
+     * Called from native code (Speech.h) to say a number out loud.
+     */
+    public static void speakNumber(final int number) {
+        // Native code runs on the GL thread, while TextToSpeech is managed on the UI thread
+        ((Activity) getContext()).runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (isTextToSpeechReady) {
+                    textToSpeech.speak(String.valueOf(number), TextToSpeech.QUEUE_FLUSH, null,
+                            "number_" + number);
+                }
+            }
+        });
+    }
 
     /**
      * Called from native code (NumberDisplay.cpp) when a number is presented to the learner.
