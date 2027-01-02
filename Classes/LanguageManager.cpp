@@ -53,9 +53,6 @@ LanguageManager::LanguageManager()
 	case  LanguageType::POLISH:
 		fileName = "po.json";
 		break;
-	case LanguageType::SWAHILI:
-		fileName = "sw.json";
-		break;
 	default:
 		CCLOG("Unknown language. Use english");
 		fileName = "en.json";

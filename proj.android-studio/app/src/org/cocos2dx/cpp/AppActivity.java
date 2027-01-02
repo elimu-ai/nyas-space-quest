@@ -58,9 +58,7 @@ public class AppActivity extends Cocos2dxActivity {
                     Log.w(TAG, "TextToSpeech initialization failed: " + status);
                     return;
                 }
-                // Same languages as the game has supported: Swahili, otherwise English
-                Locale locale = "sw".equals(Locale.getDefault().getLanguage())
-                        ? new Locale("sw") : Locale.ENGLISH;
+                Locale locale = Locale.ENGLISH;
                 int result = textToSpeech.setLanguage(locale);
                 if (result == TextToSpeech.LANG_MISSING_DATA
                         || result == TextToSpeech.LANG_NOT_SUPPORTED) {
