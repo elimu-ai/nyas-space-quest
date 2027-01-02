@@ -41,7 +41,6 @@ private:
 	Sprite * bg;
 	int number;
 	Label * numberLabel;
-	std::string langCode;
 };
 
 #endif /* defined(__akua__BitacoraScene__) */
