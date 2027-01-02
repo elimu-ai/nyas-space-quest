@@ -76,7 +76,7 @@ public class AppActivity extends Cocos2dxActivity {
                 JSONObject additionalData = new JSONObject();
                 try {
                     additionalData.put("number_values", new JSONArray().put(number));
-                    additionalData.put("number_values_presented",
+                    additionalData.put("options",
                             new JSONArray().put(optionA).put(optionB).put(optionC));
                 } catch (JSONException e) {
                     throw new IllegalStateException(e);
