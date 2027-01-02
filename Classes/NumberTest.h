@@ -11,6 +11,7 @@
 
 #include "BaseObject.h"
 #include "androidFix.h"
+#include <chrono>
 
 class NumberTest : public BaseObject
 {
@@ -32,6 +33,7 @@ private:
 	void setupSprite();
 	void setupLabel();
 	void addTut(Vec2 position);
+	void reportAssessmentEvent(Ref * selectedItem);
 
 	Vec2 origin;
 	Size visibleSize;
@@ -42,6 +44,8 @@ private:
 	int number;
 	Label * numberLabel;
 	std::string langCode;
+	// When the options became selectable
+	std::chrono::steady_clock::time_point optionsEnabledTime;
 };
 
 #endif

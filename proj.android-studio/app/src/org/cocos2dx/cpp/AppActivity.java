@@ -27,9 +27,11 @@ import android.app.Activity;
 import android.content.Context;
 
 import org.cocos2dx.lib.Cocos2dxActivity;
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import ai.elimu.analytics.utils.AssessmentEventUtil;
 import ai.elimu.analytics.utils.LearningEventUtil;
 import ai.elimu.model.v2.enums.content.NumeracySkill;
 import ai.elimu.nya.BuildConfig;
@@ -53,6 +55,37 @@ public class AppActivity extends Cocos2dxActivity {
                 }
                 LearningEventUtil.INSTANCE.reportNumeracyLearningEvent(
                         NumeracySkill.ONE_TO_ONE_CORRESPONDENCE,
+                        additionalData,
+                        context.getApplicationContext(),
+                        BuildConfig.ANALYTICS_APPLICATION_ID);
+            }
+        });
+    }
+
+    /**
+     * Called from native code (NumberTest.cpp) when the learner selects one of the presented
+     * numbers.
+     */
+    public static void reportNumeracyAssessmentEvent(final int number, final int optionA,
+            final int optionB, final int optionC, final int selected, final int timeSpentMs) {
+        final Context context = getContext();
+        // Native code runs on the GL thread, while the library may show a Toast
+        ((Activity) context).runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                JSONObject additionalData = new JSONObject();
+                try {
+                    additionalData.put("number_values", new JSONArray().put(number));
+                    additionalData.put("number_values_presented",
+                            new JSONArray().put(optionA).put(optionB).put(optionC));
+                    additionalData.put("number_value_selected", selected);
+                } catch (JSONException e) {
+                    throw new IllegalStateException(e);
+                }
+                AssessmentEventUtil.INSTANCE.reportNumeracyAssessmentEvent(
+                        NumeracySkill.ONE_TO_ONE_CORRESPONDENCE,
+                        selected == number ? 1.0f : 0.0f,
+                        timeSpentMs,
                         additionalData,
                         context.getApplicationContext(),
                         BuildConfig.ANALYTICS_APPLICATION_ID);

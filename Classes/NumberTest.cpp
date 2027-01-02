@@ -3,6 +3,10 @@
 #include "LanguageManager.h"
 #include "Planet.h"
 
+#if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
+#include "platform/android/jni/JniHelper.h"
+#endif
+
 
 USING_NS_CC;
 using namespace CocosDenshion;
@@ -119,6 +123,20 @@ void NumberTest::addTut(Vec2 position)
 	bg->addChild(hand);
 }
 
+// Must be called while the selected item is still attached to its menu
+void NumberTest::reportAssessmentEvent(Ref * selectedItem)
+{
+	auto timeSpent = std::chrono::steady_clock::now() - optionsEnabledTime;
+	int timeSpentMs = static_cast<int>(std::chrono::duration_cast<std::chrono::milliseconds>(timeSpent).count());
+#if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID)
+	auto item = static_cast<Node *>(selectedItem);
+	auto & options = item->getParent()->getChildren(); // Each item is tagged with its number
+	JniHelper::callStaticVoidMethod("org/cocos2dx/cpp/AppActivity", "reportNumeracyAssessmentEvent",
+		number, options.at(0)->getTag(), options.at(1)->getTag(), options.at(2)->getTag(),
+		item->getTag(), timeSpentMs);
+#endif
+}
+
 void NumberTest::update(bool hit)
 {
 	if (hit && !isMessagevisible && !consumed)
@@ -134,9 +152,11 @@ void NumberTest::update(bool hit)
 
 		Vector<MenuItem *> menuItems;
 		auto wrongChoice = [this, audio](Ref * sender) {
+			reportAssessmentEvent(sender);
 			audio->playEffect("sfx/hurt.wav");
 		};
 		auto rightChoice = [this, audio](Ref * sender) {
+			reportAssessmentEvent(sender);
 			audio->playEffect("sfx/correct.wav");
 			auto * moveUp = MoveTo::create(1.5, Vec2(0, visibleSize.height));
 			bg->runAction(moveUp);
@@ -217,6 +237,10 @@ void NumberTest::update(bool hit)
 		labelB->runAction(repScale->clone());
 		labelC->runAction(repScale->clone());
 
+		mLabelA->setTag(std::stoi(labelA->getString()));
+		mLabelB->setTag(std::stoi(labelB->getString()));
+		mLabelC->setTag(std::stoi(labelC->getString()));
+
 		menuItems.pushBack(mLabelA);
 		menuItems.pushBack(mLabelB);
 		menuItems.pushBack(mLabelC);
@@ -260,6 +284,7 @@ void NumberTest::update(bool hit)
 
 		auto * enableMenuLambda = CallFunc::create([this, menu]() {
 			menu->setEnabled(true);
+			optionsEnabledTime = std::chrono::steady_clock::now();
 			//Add the hand and touch indicators next to each of the numbers, 
 			//tutActive will be set to false so the hands show up only the first time
 			if (NumberTest::tutActive)
