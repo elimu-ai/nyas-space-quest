@@ -1,5 +1,6 @@
 #include "NumberTest.h"
 #include "SimpleAudioEngine.h"
+#include "Speech.h"
 #include "LanguageManager.h"
 #include "Planet.h"
 
@@ -76,13 +77,6 @@ void NumberTest::setupAudio()
 	auto audio = SimpleAudioEngine::getInstance();
 	audio->preloadEffect("sfx/bot.wav");
 	audio->preloadEffect("sfx/correct.wav");
-	langCode = "en";
-	if (CCApplication::getInstance()->getCurrentLanguage() == LanguageType::SWAHILI)
-		langCode = "sw";
-	for (int i = 0; i <= 10; i++)
-	{
-		audio->preloadEffect(("sfx/" + langCode + "/digit_" + std::to_string(i) + ".wav").c_str());
-	}
 }
 
 void NumberTest::setupLabel()
@@ -270,8 +264,7 @@ void NumberTest::update(bool hit)
 			TargetedAction * tA = TargetedAction::create(planet, scaleTo1);
 			allActions.pushBack(tA);
 			auto playAudio = CallFunc::create([this, i]() {
-				auto audio = SimpleAudioEngine::getInstance();
-				audio->playEffect(("sfx/" + langCode + "/digit_" + std::to_string(i) + ".wav").c_str());
+				speakNumber(i);
 			});
 			allActions.pushBack(playAudio);
 		}
@@ -314,8 +307,7 @@ void NumberTest::update(bool hit)
 	if (hit && !isMessagevisible && consumed)
 	{
 		isMessagevisible = true;
-		auto audio = SimpleAudioEngine::getInstance();
-		audio->playEffect(("sfx/" + langCode + "/digit_" + std::to_string(number) + ".wav").c_str());
+		speakNumber(number);
 	}
 }
 

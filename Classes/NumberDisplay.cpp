@@ -1,5 +1,6 @@
 #include "NumberDisplay.h"
 #include "SimpleAudioEngine.h"
+#include "Speech.h"
 #include "LanguageManager.h"
 #include "Planet.h"
 
@@ -73,13 +74,6 @@ void NumberDisplay::setupAudio()
 {
 	auto audio = SimpleAudioEngine::getInstance();
 	audio->preloadEffect("sfx/bot.wav");
-	langCode = "en";
-	if (CCApplication::getInstance()->getCurrentLanguage() == LanguageType::SWAHILI)
-		langCode = "sw";
-	for (int i = 0; i <= 10; i++)
-	{
-		audio->preloadEffect(("sfx/" + langCode + "/digit_" + std::to_string(i) + ".wav").c_str());
-	}
 }
 
 void NumberDisplay::setupLabel()
@@ -140,8 +134,7 @@ void NumberDisplay::update(bool hit)
 			allActions.pushBack(tA);
 			auto playAudio = CallFunc::create([this, i, label]() {
 
-				auto audio = SimpleAudioEngine::getInstance();
-				audio->playEffect(("sfx/" + langCode + "/digit_" + std::to_string(i) + ".wav").c_str());
+				speakNumber(i);
 				label->setString(std::to_string(i));
 			});
 			allActions.pushBack(playAudio);
@@ -173,8 +166,7 @@ void NumberDisplay::update(bool hit)
 	if (hit && !isMessagevisible && consumed)
 	{
 		isMessagevisible = true;
-		auto audio = SimpleAudioEngine::getInstance();
-		audio->playEffect(("sfx/" + langCode + "/digit_" + std::to_string(number) + ".wav").c_str());
+		speakNumber(number);
 	}
 }
 

@@ -43,7 +43,6 @@ private:
 	Sprite * bg;
 	int number;
 	Label * numberLabel;
-	std::string langCode;
 	// When the options became selectable
 	std::chrono::steady_clock::time_point optionsEnabledTime;
 };
