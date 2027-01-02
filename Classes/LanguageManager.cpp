@@ -77,6 +77,8 @@ LanguageManager::LanguageManager()
 	const string languageCode = getDeviceLanguageCode();
 	if (languageCode == "hi")
 		fileName = "hi.json";
+	else if (languageCode == "tl" || languageCode == "fil")
+		fileName = "tl.json";
 
 	// below we open, read and parse language data file with rapidjson library
 	string clearContent = FileUtils::getInstance()->getStringFromFile("i18n/" + fileName);
